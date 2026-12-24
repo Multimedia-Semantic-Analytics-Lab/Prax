@@ -7,7 +7,7 @@
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tyfeld%2FPrax-FFD21E.svg)](https://huggingface.co/tyfeld/Prax)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
-**[Ye Tian](https://tyfeld.github.io/)<sup>1</sup>, [Chao Tang](https://tangc03.github.io/)<sup>1</sup>, [Qingyu Shi](https://github.com/Shi-qingyu)<sup>1</sup>, [Wanggui He](https://github.com/robooootx)<sup>2</sup>, [Mushui Liu](https://xiaobul.github.io/)<sup>2</sup>, Aixi Zhang<sup>2</sup>, [Xiangtai Li](https://lxtgh.github.io/)<sup>3</sup>, Hao Jiang<sup>2</sup>, [Yunhai Tong](https://sai.pku.edu.cn/info/1362/2252.htm)<sup>1†</sup>**
+**[Ye Tian](https://tyfeld.github.io/)<sup>1</sup>, [Chao Tang](https://tangc03.github.io/)<sup>1</sup>, [Qingyu Shi](https://github.com/Shi-qingyu)<sup>1</sup>, [Wanggui He](https://github.com/robooootx)<sup>2</sup>, [Mushui Liu](https://xiaobul.github.io/)<sup>2</sup>, Aixi Zhang<sup>2</sup>, Jason Li<sup>3</sup>, Hao Jiang<sup>2</sup>, [Yunhai Tong](https://sai.pku.edu.cn/info/1362/2252.htm)<sup>1†</sup>**
 
 <sup>1</sup>Peking University &nbsp;&nbsp; <sup>2</sup>Alibaba Group &nbsp;&nbsp; <sup>3</sup>Nanyang Technological University &nbsp;&nbsp; (<sup>†</sup>Corresponding author)
 
@@ -226,7 +226,7 @@ If you find Prax useful in your research, please cite our paper:
 ```bibtex
 @article{tian2026prax,
   title   = {Plan Where You Can Predict: Continuous Visual Semantics for Video Generation},
-  author  = {Tian, Ye and Tang, Chao and Shi, Qingyu and He, Wanggui and Liu, Mushui and Zhang, Aixi and Li, Xiangtai and Jiang, Hao and Tong, Yunhai},
+  author  = {Tian, Ye and Tang, Chao and Shi, Qingyu and He, Wanggui and Liu, Mushui and Zhang, Aixi and Li, Jason and Jiang, Hao and Tong, Yunhai},
   journal = {arXiv preprint arXiv:26XX.XXXXX},
   year    = {2026}
 }
