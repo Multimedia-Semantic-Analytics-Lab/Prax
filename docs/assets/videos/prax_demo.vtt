@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:09.410
+Watch the red fox pass behind the birch trunk and reappear on the right.
+How can a video generator plan for that moment?
+
+2
+00:00:09.530 --> 00:00:19.350
+Prax uses an MLLM to predict compact continuous visual tokens
+that directly condition a video diffusion transformer.
+
+3
+00:00:19.870 --> 00:00:35.580
+Wan2.2 stalls; 8.3B Hunyuan-1.5 walks in front of the trunk.
+Prax cleanly occludes the fox behind the tree and reappears on the right.
+
+4
+00:00:36.150 --> 00:00:53.140
+Unlike hidden states or two-pass re-encoding, Qwen3.5-4B samples 512-d visual groups
+and feeds them directly into Wan2.2-5B cross-attention.
+
+5
+00:00:53.310 --> 00:01:15.400
+Keep T5 fixed on "swimmer" and switch only the plan to "pink bicycle":
+Bernini v2 avoids plan tokens (0.012×); Prax aligns (1.16×) and renders the bicycle.
+
+6
+00:01:15.970 --> 00:01:29.460
+Original 2,560-d vision features give the best oracle FVD (357),
+but degrade sharply to 483 when predicted from text.
+
+7
+00:01:29.560 --> 00:01:43.930
+A frozen 512-d bottleneck cuts predicted FVD by 17% (483 → 402),
+confirmed at full scale. Plan where you can predict.
+
+8
+00:01:44.510 --> 00:02:00.460
+Fixed targets conflict with sampled histories during rollout.
+HAS shifts the next target by the history residual, preserving the local increment.
+
+9
+00:02:00.580 --> 00:02:12.230
+Under matched noise, teacher forcing collapses anatomy and fixed targets
+cause double ears and flicker—all resolved by HAS.
+
+10
+00:02:12.790 --> 00:02:25.310
+TSA couples flow noise across groups to stop jitter and adds semantic
+time RoPE in cross-attention to anchor each group in time.
+
+11
+00:02:25.430 --> 00:02:37.980
+Without time RoPE, the boat vanishes and the airplane breaks apart.
+Full TSA keeps motion sharp and persistent.
+
+12
+00:02:38.550 --> 00:02:51.950
+Prax pours honey onto the left pancakes with the blueberry bowl intact;
+Wan2.2 clips the bowl and Hunyuan-1.5 spills onto the table.
+
+13
+00:02:52.120 --> 00:03:03.820
+Prax smoothly billows the curtain aside to reveal the crimson lantern;
+Wan2.2 freezes and Hunyuan-1.5 crops the lantern.
+
+14
+00:03:03.990 --> 00:03:12.260
+Only Prax keeps the surfing panda upright on the board;
+both baselines place it on all fours.
+
+15
+00:03:12.830 --> 00:03:24.890
+On OpenVE-Bench, Prax renders cohesive cyberpunk lighting while keeping
+hand motion; Kiwi-Edit under-edits and UniVideo distorts the subject.
+
+16
+00:03:25.060 --> 00:03:33.140
+On local editing, Prax cleanly swaps the wooden desk
+while keeping the tray, papers, and people undisturbed.
+
+17
+00:03:33.310 --> 00:03:40.090
+On subtitle removal, Prax erases captions cleanly
+where UniVideo hallucinates garbled text.
+
+18
+00:03:40.660 --> 00:04:02.680
+DiffusionNFT post-trains the predictor with CLIP, aesthetic, and OCR rewards.
+5B Prax + RL reaches 82.83 Semantic & 27.93 Overall—surpassing 14B Bernini.
+
+19
+00:04:02.800 --> 00:04:19.250
+Prax beats Wan2.2 on 7/7 CompBench dims, Hunyuan-1.5 on 5/7, scores 3.26
+on OpenVE-Bench, and outperforms rewriting & hidden states under matched budgets.
+
+20
+00:04:19.820 --> 00:04:36.790
+Compact, directly conditioned continuous visual semantics—with HAS, TSA, and RL—
+unlock strong 5B generation and editing. Thank you for reviewing.

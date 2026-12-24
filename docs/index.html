@@ -394,24 +394,21 @@
 
 <section class="alt" id="demo-video">
   <div class="container">
-    <h2>Demo Videos &amp; Qualitative Comparisons</h2>
+    <h2>Demo Video &amp; Qualitative Comparisons</h2>
     <p class="lead">
-      Drop exported MP4 clips into <code>project_page/assets/videos/</code> (for example, the full overview video plus side-by-side T2V, V2V, and HAS/TSA ablation clips) and enable the <code>&lt;video&gt;</code> tags below before deploying to GitHub Pages.
+      Watch the full 1080p narrated overview demo covering T2V compositional generation, instruction-guided V2V editing, 480p HAS &amp; TSA ablations, and Bernini vs. Prax causal perturbation diagnostics.
     </p>
 
-    <div class="video-grid">
-      <div class="video-slot">
-        <strong>Overview / Demo Video Slot</strong>
-        <p style="font-size:0.85rem;">Place <code>assets/videos/demo_overview.mp4</code> here</p>
-        <!-- <video controls muted playsinline src="assets/videos/demo_overview.mp4"></video> -->
-      </div>
-      <div class="video-slot">
-        <strong>T2V Side-by-Side Comparison Slot</strong>
-        <p style="font-size:0.85rem;">Place <code>assets/videos/t2v_compare.mp4</code> here</p>
-      </div>
-      <div class="video-slot">
-        <strong>V2V Editing &amp; HAS/TSA Ablation Slot</strong>
-        <p style="font-size:0.85rem;">Place <code>assets/videos/v2v_ablation.mp4</code> here</p>
+    <div class="figure-card" style="padding:14px;">
+      <video controls preload="metadata" playsinline poster="assets/teaser.png" style="width:100%;border-radius:8px;display:block;background:#0f141b;">
+        <source src="https://github.com/Multimedia-Semantic-Analytics-Lab/Prax/releases/download/v1.0-assets/prax_demo.mp4" type="video/mp4" />
+        <track kind="captions" src="assets/videos/prax_demo.vtt" srclang="en" label="English" default />
+        Your browser does not support HTML5 video.
+        <a href="https://github.com/Multimedia-Semantic-Analytics-Lab/Prax/releases/download/v1.0-assets/prax_demo.mp4">Download the 1080p demo video (MP4)</a>.
+      </video>
+      <div class="caption" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span><strong>Full Demo Video (1080p, 4m37s).</strong> Toggle CC for English captions.</span>
+        <a href="https://github.com/Multimedia-Semantic-Analytics-Lab/Prax/releases/download/v1.0-assets/prax_demo.mp4" download>Download MP4 (78 MB)</a>
       </div>
     </div>
 
