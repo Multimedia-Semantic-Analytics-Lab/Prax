@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Model weights (hosted on Hugging Face: https://huggingface.co/tyfeld/Prax)
+weights/
+checkpoints/
+*.pth
+*.pt
+*.safetensors
+*.bin
+
+# Generated media outputs
+outputs/
+*.mp4
+*.gif
+*.webm
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

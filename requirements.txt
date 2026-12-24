@@ -1,0 +1,15 @@
+# Inference requirements for Prax (tested with CUDA 12.4, Python 3.10)
+# Qwen3.5 modeling requires transformers >= 5.x.
+torch>=2.6
+torchvision
+transformers>=5.8
+diffusers>=0.39
+accelerate
+tokenizers
+safetensors
+huggingface_hub
+omegaconf
+numpy<2
+pillow
+imageio
+imageio-ffmpeg

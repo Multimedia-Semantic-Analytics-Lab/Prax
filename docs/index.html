@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prax — Plan Where You Can Predict: Continuous Visual Semantics for Video Generation</title>
+  <meta name="description" content="Prax connects an MLLM directly to a video diffusion transformer via continuous visual semantic tokens, History-Adaptive Supervision (HAS), and Temporal Semantic Alignment (TSA)." />
+  <style>
+    :root {
+      --blue: #2A78D6;
+      --blue-dark: #184F95;
+      --blue-soft: #EAF2FC;
+      --orange: #EB6834;
+      --green: #1BAF7A;
+      --ink: #1F242B;
+      --ink-muted: #52514E;
+      --gray-muted: #767570;
+      --panel: #F6F5F2;
+      --border: #E4E2DC;
+      --bg: #FFFFFF;
+      --radius: 12px;
+      --max-w: 1020px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 64px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #F9FBFF 0%, #FFFFFF 100%);
+    }
+    .venue-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1.title {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      margin: 0 auto 18px;
+      max-width: 860px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .title span.accent { color: var(--blue-dark); }
+    .authors {
+      font-size: 1.05rem;
+      margin: 12px auto 6px;
+      color: var(--ink);
+    }
+    .authors a { color: var(--ink); font-weight: 500; }
+    .authors a:hover { color: var(--blue); }
+    .affiliations {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--ink);
+      color: #fff;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { background: var(--blue-dark); text-decoration: none; transform: translateY(-1px); }
+    .btn.secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    section.alt { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 1.55rem;
+      margin: 0 0 18px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    p.lead {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    /* Figure cards */
+    .figure-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 20px 0;
+    }
+    .figure-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Key stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 26px 0 6px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .stat-note {
+      font-size: 0.8rem;
+      color: var(--gray-muted);
+      margin-top: 4px;
+    }
+
+    /* Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .pillar h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+      color: var(--blue-dark);
+    }
+    .pillar p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Video placeholder grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .video-slot {
+      background: #fff;
+      border: 1px dashed #B9C8DC;
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+    .video-slot video {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: #F2F5FA; color: var(--ink); font-weight: 600; }
+    tr.ours td { background: var(--blue-soft); font-weight: 600; }
+
+    /* BibTeX */
+    .bib-box {
+      position: relative;
+      background: #1B2028;
+      color: #E6EDF3;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--blue); border-color: var(--blue); }
+
+    footer {
+      padding: 28px 0 42px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gray-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="venue-pill">Preprint 2026 &middot; Prax</div>
+    <h1 class="title">
+      <span class="accent">Plan Where You Can Predict:</span><br />
+      Continuous Visual Semantics for Video Generation
+    </h1>
+    <div class="authors">
+      <a href="https://tyfeld.github.io/">Ye Tian</a><sup>1</sup>,
+      <a href="https://tangc03.github.io/">Chao Tang</a><sup>1</sup>,
+      <a href="https://github.com/Shi-qingyu">Qingyu Shi</a><sup>1</sup>,
+      <a href="https://github.com/robooootx">Wanggui He</a><sup>2</sup>,
+      <a href="https://xiaobul.github.io/">Mushui Liu</a><sup>2</sup>,
+      <span>Aixi Zhang</span><sup>2</sup>,
+      <a href="https://lxtgh.github.io/">Xiangtai Li</a><sup>3</sup>,
+      <span>Hao Jiang</span><sup>2</sup>,
+      <a href="https://sai.pku.edu.cn/info/1362/2252.htm">Yunhai Tong</a><sup>1&dagger;</sup>
+    </div>
+    <div class="affiliations">
+      <sup>1</sup>Peking University &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <sup>2</sup>Alibaba Group &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <sup>3</sup>Nanyang Technological University &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <sup>&dagger;</sup>Corresponding author
+    </div>
+    <div class="links">
+      <a class="btn" href="#bibtex">arXiv Paper (Coming Soon)</a>
+      <a class="btn secondary" href="https://github.com/Multimedia-Semantic-Analytics-Lab/Prax">Code (GitHub)</a>
+      <a class="btn secondary" href="https://huggingface.co/tyfeld/Prax">Models (HF)</a>
+      <a class="btn secondary" href="#demo-video">Demo Video</a>
+      <a class="btn secondary" href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="figure-card">
+      <img src="assets/teaser.png" alt="Prax interface comparison and T2V/V2V teaser" />
+      <div class="caption">
+        <strong>Figure 1.</strong> (a) Direct continuous semantic prediction avoids vector quantization and secondary MLLM re-encoding. (b) Representative text-to-video generation and instruction-guided video editing outputs from <strong>Prax</strong> (5B video DiT).
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">82.83</div>
+        <div class="stat-label">VBench Semantic Score</div>
+        <div class="stat-note">+5.82 over Wan2.2-TI2V-5B; beats 14B Bernini (82.49)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">27.93</div>
+        <div class="stat-label">VBench Overall Consistency</div>
+        <div class="stat-note">+5.52 over base 5B synthesizer</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3.26</div>
+        <div class="stat-label">OpenVE-Bench Overall</div>
+        <div class="stat-note">Outperforms 8.3B–13B unified models on V2V editing</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">-17% FVD</div>
+        <div class="stat-label">Compact 512-d Bottleneck</div>
+        <div class="stat-note">483 &rarr; 402 predicted-token FVD vs. raw 2560-d</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="abstract">
+  <div class="container">
+    <h2>Abstract</h2>
+    <p class="lead">
+      Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose <strong>Prax</strong>, a framework where a multimodal large language model (MLLM) autoregressively predicts continuous visual tokens as direct conditioning for a video diffusion transformer, avoiding both quantization error and secondary MLLM re-encoding.
+    </p>
+    <p class="lead">
+      Our key observation is that high-dimensional vision features provide strong oracle guidance, yet lose much of that benefit when predicted from text. We therefore learn a compact 512-d channel bottleneck to trade minimal oracle fidelity for much stronger predictability. To bridge the exposure bias gap without forcing conflicting fixed targets, we introduce <strong>History-Adaptive Supervision (HAS)</strong>, which shifts the next-group target by the preceding group's feature residual. We further introduce <strong>Temporal Semantic Alignment (TSA)</strong> to couple sampling noise across groups and inject temporal positions into cross-attention, and post-train the predictor with rewards on synthesized videos. With a 5B synthesizer, Prax reaches 82.83 Semantic Score and 27.93 Overall Consistency on VBench, and achieves 3.26 on OpenVE-Bench.
+    </p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="container">
+    <h2>Method</h2>
+    <div class="figure-card">
+      <img src="assets/pipeline.png" alt="Prax architecture pipeline" />
+      <div class="caption">
+        <strong>Pipeline.</strong> (a) A per-token MLP codec maps 2560-d Qwen3.5 vision features into a compact RMS-normalized 512-d space. (b) Qwen3.5-4B paired with a 16-layer flow-matching head predicts three temporal semantic groups autoregressively. (c) A semantic adapter injects predicted tokens into Wan2.2-TI2V-5B via time-aware cross-attention.
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>1. Compact Continuous Bottleneck</h3>
+        <p>Selecting a representation by predicted-token synthesis quality rather than oracle fidelity cuts predicted-token FVD by ~17% while preserving fine semantic control.</p>
+      </div>
+      <div class="pillar">
+        <h3>2. History-Adaptive Supervision (HAS)</h3>
+        <p>Propagates the preceding group's prediction residual into the next-group target during partial-resampling rollouts, improving VBench Quality/Semantic/Subject scores by +4.50 / +8.18 / +4.89 over fixed-target perturbed history.</p>
+      </div>
+      <div class="pillar">
+        <h3>3. Temporal Semantic Alignment (TSA)</h3>
+        <p>Shares initial flow noise across temporal groups and applies temporal 3D RoPE coordinates to semantic tokens in DiT cross-attention, raising Subject Consistency from 92.41 to 98.51.</p>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img src="assets/mechanisms.png" alt="HAS and TSA mechanisms" />
+      <div class="caption">
+        <strong>Core Mechanisms.</strong> Visual overview of History-Adaptive Supervision (HAS) residual target propagation and Temporal Semantic Alignment (TSA).
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="demo-video">
+  <div class="container">
+    <h2>Demo Videos &amp; Qualitative Comparisons</h2>
+    <p class="lead">
+      Drop exported MP4 clips into <code>project_page/assets/videos/</code> (for example, the full overview video plus side-by-side T2V, V2V, and HAS/TSA ablation clips) and enable the <code>&lt;video&gt;</code> tags below before deploying to GitHub Pages.
+    </p>
+
+    <div class="video-grid">
+      <div class="video-slot">
+        <strong>Overview / Demo Video Slot</strong>
+        <p style="font-size:0.85rem;">Place <code>assets/videos/demo_overview.mp4</code> here</p>
+        <!-- <video controls muted playsinline src="assets/videos/demo_overview.mp4"></video> -->
+      </div>
+      <div class="video-slot">
+        <strong>T2V Side-by-Side Comparison Slot</strong>
+        <p style="font-size:0.85rem;">Place <code>assets/videos/t2v_compare.mp4</code> here</p>
+      </div>
+      <div class="video-slot">
+        <strong>V2V Editing &amp; HAS/TSA Ablation Slot</strong>
+        <p style="font-size:0.85rem;">Place <code>assets/videos/v2v_ablation.mp4</code> here</p>
+      </div>
+    </div>
+
+    <div class="figure-card" style="margin-top:24px;">
+      <img src="assets/showcase.png" alt="Qualitative T2V and V2V showcase" />
+      <div class="caption">
+        <strong>Qualitative Comparisons.</strong> (a) Text-to-video generation on compositional prompts. (b) Instruction-guided video editing with localized spatial control.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+    <h2>Quantitative Highlights</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Video DiT</th>
+            <th>VBench Quality</th>
+            <th>VBench Overall Consist.</th>
+            <th>VBench Semantic</th>
+            <th>OpenVE-Bench Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Wan2.2-TI2V</td><td>5B</td><td>82.79</td><td>22.41</td><td>77.01</td><td>--</td></tr>
+          <tr><td>Wan2.2-5B-FT (control)</td><td>5B</td><td>83.82</td><td>23.14</td><td>78.56</td><td>--</td></tr>
+          <tr><td>UniVideo</td><td>13B</td><td>80.41</td><td>22.62</td><td>74.21</td><td>3.05</td></tr>
+          <tr><td>OmniWeaving</td><td>8.3B</td><td>84.37</td><td>22.46</td><td>78.03</td><td>2.92</td></tr>
+          <tr><td>VINO</td><td>13B</td><td>84.00</td><td>26.83</td><td>78.01</td><td>3.07</td></tr>
+          <tr><td>Bernini</td><td>14B</td><td><strong>85.18</strong></td><td>27.83</td><td>82.49</td><td><strong>3.97</strong></td></tr>
+          <tr class="ours"><td>Prax (Ours)</td><td>5B</td><td>84.02</td><td>26.87</td><td>81.83</td><td>3.10</td></tr>
+          <tr class="ours"><td>Prax + RL (Ours)</td><td>5B</td><td>84.57</td><td><strong>27.93</strong></td><td><strong>82.83</strong></td><td>3.26</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="bibtex">
+  <div class="container">
+    <h2>BibTeX</h2>
+    <div class="bib-box">
+      <button class="copy-btn" onclick="copyBib()">Copy</button>
+      <pre id="bib-text" style="margin:0;">@article{tian2026prax,
+  title   = {Plan Where You Can Predict: Continuous Visual Semantics for Video Generation},
+  author  = {Tian, Ye and Tang, Chao and Shi, Qingyu and He, Wanggui and Liu, Mushui and Zhang, Aixi and Li, Xiangtai and Jiang, Hao and Tong, Yunhai},
+  journal = {arXiv preprint arXiv:26XX.XXXXX},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Prax Project Page &middot; Built with clean static HTML/CSS for GitHub Pages.
+  </div>
+</footer>
+
+<script>
+  function copyBib() {
+    const text = document.getElementById('bib-text').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.innerText = 'Copied!';
+      setTimeout(() => btn.innerText = 'Copy', 1800);
+    });
+  }
+</script>
+</body>
+</html>
