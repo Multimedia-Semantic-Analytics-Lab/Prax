@@ -2,7 +2,7 @@
 
 # Plan Where You Can Predict: Continuous Visual Semantics for Video Generation
 
-[![arXiv](https://img.shields.io/badge/arXiv-Coming_Soon-b31b1b.svg)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.41068-b31b1b.svg)](https://arxiv.org/abs/2612.41068)
 [![Project Page](https://img.shields.io/badge/Project-Page-2A78D6.svg)](https://multimedia-semantic-analytics-lab.github.io/Prax)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tyfeld%2FPrax-FFD21E.svg)](https://huggingface.co/tyfeld/Prax)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
@@ -24,7 +24,7 @@
 ## News & Release Status
 
 - [x] **[2026.12]** Inference code (`PraxPipeline`, CLI scripts) & pretrained 121-frame checkpoint released on [Hugging Face (`tyfeld/Prax`)](https://huggingface.co/tyfeld/Prax)
-- [ ] **[2026.12]** arXiv preprint & interactive Project Page
+- [x] **[2026.12]** [arXiv preprint (`arXiv:2612.41068`)](https://arxiv.org/abs/2612.41068) & [interactive Project Page](https://multimedia-semantic-analytics-lab.github.io/Prax/) released
 - [ ] **[TBA]** Training & DiffusionNFT RL post-training scripts
 
 ---
@@ -227,7 +227,7 @@ If you find Prax useful in your research, please cite our paper:
 @article{tian2026prax,
   title   = {Plan Where You Can Predict: Continuous Visual Semantics for Video Generation},
   author  = {Tian, Ye and Tang, Chao and Shi, Qingyu and He, Wanggui and Liu, Mushui and Zhang, Aixi and Li, Jason and Jiang, Hao and Tong, Yunhai},
-  journal = {arXiv preprint arXiv:26XX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.41068},
   year    = {2026}
 }
 ```
